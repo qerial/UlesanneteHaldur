@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="HaldurxUnit/HaldurxUnit.csproj" />
   <Project Path="Ulesannete.ApplicationServices/Ulesannete.ApplicationServices.csproj" />
   <Project Path="Ulesannete.Core/Ulesannete.Core.csproj" />
   <Project Path="Ulesannete.Data/Ulesannete.Data.csproj" />
