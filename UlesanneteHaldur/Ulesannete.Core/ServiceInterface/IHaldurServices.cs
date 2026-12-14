@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Ulesannete.Core.ServiceInterface
 {
-    internal interface IHaldurServices
+    public interface IHaldurServices
     {
     }
 }

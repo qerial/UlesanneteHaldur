@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Ulesannete.Data\Ulesannete.Data.csproj" />
+  </ItemGroup>
+
 </Project>
