@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
 using Ulesannete.Core.Domain;
 
 namespace Ulesannete.Data
@@ -13,6 +10,7 @@ namespace Ulesannete.Data
 
         }
         public DbSet<Haldur> Haldurs { get; set; }
-
     }
 }
+
+//EntityFrameworkCore\Update-Database -Project Ulesannete.Data -StartupProject UlesanneteHaldur -Context HaldurContext
