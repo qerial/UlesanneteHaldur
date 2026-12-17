@@ -1,5 +1,8 @@
+
 using Microsoft.EntityFrameworkCore;
 using Ulesannete.Data;
+using Ulesannete.Core.ServiceInterface;
+using Ulesannete.ApplicationServices.Services;
 
 namespace UlesanneteHaldur
 {
@@ -12,19 +15,24 @@ namespace UlesanneteHaldur
             // Enable MVC
             builder.Services.AddControllersWithViews();
 
-            // Database
+            // Register Haldur service
+            builder.Services.AddScoped<IHaldurServices, HaldurServices>();
+
+            // Database connection
             builder.Services.AddDbContext<HaldurContext>(options =>
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("HaldurContext")));
 
             var app = builder.Build();
 
+            // Configure error handling
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
 
+            // Middleware
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
