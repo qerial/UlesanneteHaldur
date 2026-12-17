@@ -23,4 +23,8 @@
     <ProjectReference Include="..\Ulesannete.Data\Ulesannete.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Haldur\" />
+  </ItemGroup>
+
 </Project>
