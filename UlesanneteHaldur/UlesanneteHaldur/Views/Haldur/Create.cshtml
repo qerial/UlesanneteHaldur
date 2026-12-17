@@ -1,0 +1,176 @@
+﻿@model UlesanneteHaldur.Models.Haldur.HaldurCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Homework";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .homework-page {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+        .homework-page h2 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .homework-page p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .form-label-custom {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: white;
+    }
+
+        .form-control-custom:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+
+    textarea.form-control-custom {
+        min-height: 120px;
+    }
+
+    .field-description {
+        color: #888;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .btn-create {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        .btn-create:hover {
+            background-color: #1d4ed8;
+        }
+
+    .btn-back {
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            background-color: #565e64;
+            color: white;
+        }
+
+    .validation-error {
+        color: red;
+        font-size: 13px;
+    }
+</style>
+
+<div class="homework-page">
+
+    <h2>📚 Create Homework</h2>
+    <p>Add a new homework assignment.</p>
+
+    <form asp-action="Create" asp-controller="Haldur" method="post">
+
+        <input asp-for="Id" type="hidden" />
+
+        <div class="form-section">
+            <label asp-for="HomeworkAssignments" class="form-label-custom">
+                Homework Assignments
+            </label>
+
+            <textarea asp-for="HomeworkAssignments"
+                      class="form-control-custom"
+                      placeholder="Write your homework assignment here..."></textarea>
+
+            <span asp-validation-for="HomeworkAssignments" class="validation-error"></span>
+        </div>
+
+        <div class="form-section">
+            <label asp-for="Subject" class="form-label-custom">
+                Subject
+            </label>
+
+            <select asp-for="Subject" class="form-control-custom">
+                <option value="">-- Select a subject --</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="English">English</option>
+                <option value="Estonian">Estonian</option>
+                <option value="History">History</option>
+                <option value="Geography">Geography</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="Physical Education">Physical Education</option>
+                <option value="Art">Art</option>
+            </select>
+
+            <span asp-validation-for="Subject" class="validation-error"></span>
+        </div>
+
+        <div class="form-section">
+            <label asp-for="Date" class="form-label-custom">
+                Due Date
+            </label>
+
+            <input asp-for="Date"
+                   type="date"
+                   class="form-control-custom" />
+
+            <span asp-validation-for="Date" class="validation-error"></span>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn-create">
+                Create Homework
+            </button>
+
+            <a asp-action="Index"
+                   asp-controller="Haldur"
+                   class="btn-back">
+                Back to List
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
