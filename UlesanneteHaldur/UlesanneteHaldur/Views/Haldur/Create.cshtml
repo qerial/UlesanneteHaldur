@@ -15,10 +15,6 @@
         padding: 20px;
     }
 
-        .homework-page h2 {
-            color: #2563eb;
-            margin-bottom: 10px;
-        }
 
         .homework-page p {
             color: #666;
@@ -98,7 +94,7 @@
 
 <div class="homework-page">
 
-    <h2>📚 Create Homework</h2>
+    <h2>Add Homework Assignment</h2>
     <p>Add a new homework assignment.</p>
 
     <form asp-action="Create" asp-controller="Haldur" method="post">
@@ -122,26 +118,16 @@
                 Subject
             </label>
 
-            <select asp-for="Subject" class="form-control-custom">
-                <option value="">-- Select a subject --</option>
-                <option value="Mathematics">Mathematics</option>
-                <option value="English">English</option>
-                <option value="Estonian">Estonian</option>
-                <option value="History">History</option>
-                <option value="Geography">Geography</option>
-                <option value="Biology">Biology</option>
-                <option value="Chemistry">Chemistry</option>
-                <option value="Physics">Physics</option>
-                <option value="Physical Education">Physical Education</option>
-                <option value="Art">Art</option>
-            </select>
+            <textarea asp-for="Subject"
+                      class="form-control-custom"
+                      placeholder="Write your subject here"></textarea>
 
             <span asp-validation-for="Subject" class="validation-error"></span>
         </div>
 
         <div class="form-section">
             <label asp-for="Date" class="form-label-custom">
-                Due Date
+                Due date
             </label>
 
             <input asp-for="Date"

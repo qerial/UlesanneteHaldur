@@ -1,0 +1,43 @@
+﻿@model UlesanneteHaldur.Models.Haldur.HaldurDeleteViewModel
+
+<h1>Delete</h1>
+
+<div>
+    <h4>Haldur</h4>
+    <hr />
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(Model => Model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="HomeworkAssignments" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(Model => Model.HomeworkAssignments)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Subject" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(Model => Model.Subject)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Date" class="col-sm-2 col-form-label">Due date</label>
+            @Html.DisplayFor(Model => Model.Date)
+        </div>
+    </dl>
+
+    <hr />
+    <form asp-action="DeleteConfirmation">
+        <input type="hidden" asp-for="Id"/>
+        <input type="submit" value="Delete" class="btn btn-outline-danger" />
+        <a asp-action="Index" asp-controller="Haldur" class="btn btn-outline-info">Back</a>
+    </form>
+</div>
