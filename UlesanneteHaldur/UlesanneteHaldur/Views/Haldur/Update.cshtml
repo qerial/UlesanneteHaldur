@@ -5,33 +5,44 @@
 <div>
     <h4>Homework Assignment Update</h4>
 
-    <form method="post">
+    <form method="post" asp-action="Update" asp-controller="Haldur">
 
         <input asp-for="Id" type="hidden" />
 
         <div class="mb-3">
-            <label asp-for="HomeworkAssignments" class="form-label">Homework assignment</label>
+            <label asp-for="HomeworkAssignments" class="form-label">
+                Homework assignment
+            </label>
             <input asp-for="HomeworkAssignments" class="form-control" />
+            <span asp-validation-for="HomeworkAssignments" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Subject" class="form-label">Subject</label>
+            <label asp-for="Subject" class="form-label">
+                Subject
+            </label>
             <input asp-for="Subject" class="form-control" />
+            <span asp-validation-for="Subject" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
-            <label asp-for="Date" class="form-label">Due date</label>
-            <input asp-for="Date" class="form-control" />
+            <label asp-for="Date" class="form-label">
+                Due date
+            </label>
+            <input asp-for="Date" type="date" class="form-control" />
+            <span asp-validation-for="Date" class="text-danger"></span>
         </div>
 
-
-        <input asp-action="Update"
-               asp-controller="Haldur"
-               type="submit"
+        <input type="submit"
                class="btn btn-outline-success"
                value="Update" />
 
-        <a asp-action="Index" asp-controller="Haldur" class="btn btn-outline-info" />Back to list </a>
+        <a asp-action="Index" asp-controller="Haldur"
+           class="btn btn-outline-info">Back to list</a>
 
     </form>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

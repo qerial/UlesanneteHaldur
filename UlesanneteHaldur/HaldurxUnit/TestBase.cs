@@ -38,15 +38,12 @@ namespace HaldurxUnit
             services.AddScoped<IHostEnvironment, MockIHostEnvironment>();
 
             //registreerib andmebaasi konteksti
-            services.AddDbContext<DbContext>(x =>
+            services.AddDbContext<HaldurContext>(x =>
             {
-                //seadistab kasutama mälusisest andmebaasi nimega TEST, et
-                //testimisel kasutada ilma päris andmebaasita
                 x.UseInMemoryDatabase("TEST");
 
-                //eirab hoiatust, et mälusisene DB ei toeta tehinguid samamoodi
-                //nagu päris andmebaas
-                x.ConfigureWarnings(b => b.Ignore(InMemoryEventId.TransactionIgnoredWarning));
+                x.ConfigureWarnings(b =>
+                    b.Ignore(InMemoryEventId.TransactionIgnoredWarning));
             });
             //kutsub välja macrode classi
             RegisterMacros(services);

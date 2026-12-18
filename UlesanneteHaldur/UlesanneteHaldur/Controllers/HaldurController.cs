@@ -110,25 +110,24 @@ namespace UlesanneteHaldur.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Update(HaldurUpdateViewModel vm)
+        public async Task<IActionResult> Update(HaldurUpdateViewModel model)
         {
-            var dto = new HaldurDto
-
+            if (!ModelState.IsValid)
             {
-                Id = vm.Id,
-                HomeworkAssignments = vm.HomeworkAssignments,
-                Subject = vm.Subject,
-                Date = vm.Date
-            };
-
-            var result = await _haldurServices.Update(dto);
-
-            if (result == null)
-            {
-                return RedirectToAction(nameof(Index));
+                return View(model);
             }
 
-            return RedirectToAction(nameof(Index));
+            var dto = new HaldurDto
+            {
+                Id = model.Id,
+                HomeworkAssignments = model.HomeworkAssignments,
+                Subject = model.Subject,
+                Date = model.Date
+            };
+
+            await _haldurServices.Update(dto);
+
+            return RedirectToAction("Index");
         }
 
 
