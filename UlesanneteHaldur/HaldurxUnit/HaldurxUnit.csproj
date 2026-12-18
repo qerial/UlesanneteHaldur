@@ -13,6 +13,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -24,6 +25,13 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ulesannete.ApplicationServices\Ulesannete.ApplicationServices.csproj" />
+    <ProjectReference Include="..\Ulesannete.Core\Ulesannete.Core.csproj" />
+    <ProjectReference Include="..\Ulesannete.Data\Ulesannete.Data.csproj" />
+    <ProjectReference Include="..\UlesanneteHaldur\UlesanneteHaldur.csproj" />
   </ItemGroup>
 
   <ItemGroup>
