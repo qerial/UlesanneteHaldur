@@ -1,0 +1,39 @@
+﻿@model UlesanneteHaldur.Models.Haldur.HaldurDetailsViewModel
+
+<h1>Details</h1>
+
+<div>
+    <h4>Kindergarten</h4>
+    <hr />
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Id" class="col-sm-2 col-form-label"></label>
+            @Html.DisplayFor(Model => Model.Id)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="HomeworkAssignments" class="col-sm-2 col-form-label">Homework assignment</label>
+            @Html.DisplayFor(Model => Model.HomeworkAssignments)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Subject" class="col-sm-2 col-form-label">Subject</label>
+            @Html.DisplayFor(Model => Model.Subject)
+        </div>
+    </dl>
+
+    <dl class="row">
+        <div class="form-group row">
+            <label asp-for="Date" class="col-sm-2 col-form-label">Due date</label>
+            @Html.DisplayFor(Model => Model.Date)
+        </div>
+    </dl>
+
+
+    <a asp-action="Index" asp-controller="Haldur" class="btn btn-danger">Back to List</a>
+</div>
