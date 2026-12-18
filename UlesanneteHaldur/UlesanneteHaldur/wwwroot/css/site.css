@@ -29,3 +29,77 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+body {
+    background-color: #f1f4f9;
+    font-family: Arial, sans-serif;
+    color: #263445;
+}
+
+.h1 {
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #243b64;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+.table {
+    width: 90%;
+    margin: 0 auto 30px auto;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+    .table thead {
+        background-color: #243b64;
+        color: white;
+    }
+
+    .table th {
+        padding: 18px;
+        font-size: 16px;
+    }
+
+    .table td {
+        padding: 15px 18px;
+        vertical-align: middle;
+        font-size: 15px;
+    }
+
+.table-hover tbody tr:hover {
+    background-color: #eaf1fc;
+    transition: 0.2s;
+}
+
+.btn {
+    border-radius: 7px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+    margin: 3px;
+}
+
+.btn-outline-dark {
+    border: 1px solid #243b64;
+    color: #243b64;
+    background-color: white;
+}
+
+    .btn-outline-dark:hover {
+        background-color: #243b64;
+        color: white;
+    }
+
+a.btn {
+    text-decoration: none;
+}
+
+body > a {
+    margin-left: 5%;
+}
